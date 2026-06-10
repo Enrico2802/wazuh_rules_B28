@@ -1,0 +1,30 @@
+name: Rule bug
+description: Report a rule syntax issue, false negative or problematic false positive.
+title: "[Rule]: "
+labels: ["rules"]
+body:
+  - type: input
+    id: rule_id
+    attributes:
+      label: Rule ID or file
+      description: Provide the Wazuh rule ID or path.
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Syntax or validation issue
+        - False negative
+        - False positive
+        - Documentation issue
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Include sanitized event data, expected behavior and actual behavior.
+    validations:
+      required: true
